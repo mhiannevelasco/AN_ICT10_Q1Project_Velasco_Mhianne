@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.3.1/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2024.3.1/core.js"></script>
+    <title>Food Ordering System</title>
+    <style>
+        .navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 37px;
+            background-color: #BB6653;
+            color: antiquewhite;
+        }
+        header.navbar{
+            width: 100%;
+            margin: 0;
+            padding: 15px 30px;
+            box-sizing: border-box;
+        }
+        .logo{
+            font-weight: bold;
+            font-size: 25px;
+            color: #F5EFE6;
+        }
+        .link a {
+            text-decoration: none;
+            color: #F5EFE6;
+            margin-left: 28px;
+            font-weight: bold;
+        }
+        body{
+            font-family: 'Times New Roman", serif';
+            background-color: #E6D8C3; 
+            margin: 0;
+            padding: 0;
+        }
+        .container{
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 900px;
+            background-color: #FEF3E2;
+            margin: auto;
+        }
+        .food{
+            display: flex;
+            justify-content: flex-start;
+            gap: 40px;
+        }
+        .Menu, .Form{
+            flex: 1;
+            background-color: #E2B59A;
+            border-radius: 12px;
+            padding: 25px 30px;
+            border: 1px solid antiquewhite;
+            max-width: 400px;
+            font-size: 19px;
+            color: #660B05;
+        }
+        .group input[type="checkbox"]{
+            margin-bottom: 8px;
+        }
+        .Form{
+            padding: 30px;
+        }
+        .Form input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            width: 100%;
+        }
+        .summary{
+            background-color: #660B05;
+            padding: 23px 30px;
+            border: 1px solid;
+            max-width: 600px;
+            border-radius: 12px;
+            margin: 20px auto;
+            text-align: center;
+            align-items: center;
+            font-size: 19px;
+            color: #F6DED8;
+        }
+        button{
+            display: block;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 19px;
+            font-family: "Times New Roman", serif;
+            font-weight: bold;
+            margin: 20px auto 10px auto;
+            display: block;
+            background-color: brown;
+            color: #F6DED8;
+        }
+        button:hover {
+            background-color: #660B05;
+        }
+        h1{
+            text-align: center;
+            color: #660B05;
+            font-size: 37px;
+        }
+    </style>
+</head>
+<body>
+
+    <!--Navigation Bar Section-->
+    <header class="navbar">
+        <div class="logo">♨ Casa Di Cuore</div>
+        <nav class="link">
+            <a href="index.html">Home</a>
+            <a href="#">Order It</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <br><br>
+
+    <!--Main Container-->
+    <div class="container">
+        <h1>Food Ordering System</h1>
+
+        <br>
+    
+    <!--Food Item List Checkboxes Section-->    
+        <div class="food">
+            <div class="Menu">
+                <h3>Menu:</h3>
+                <div class="group">
+                    <input type="checkbox" id="item1" value=500>Polenta<br>
+                    <input type="checkbox" id="item2" value=580>Pizza Napoletana<br>
+                    <input type="checkbox" id="item3" value=460>Ribollita<br>
+                    <input type="checkbox" id="item4" value=500>Risotto<br>
+                    <input type="checkbox" id="item5" value=530>Bruschetta<br>
+                    <input type="checkbox" id="item6" value=540>Focaccia<br>
+                    <input type="checkbox" id="item7" value=500>Lasagna<br>
+                    <input type="checkbox" id="item8" value=430>Bottarga<br>
+                    <input type="checkbox" id="item9" value=400>Baccala<br>
+                    <input type="checkbox" id="item10" value=560>Vitello Tonnato<br>
+                    <input type="checkbox" id="item11" value=600>Canederli<br>
+                    <input type="checkbox" id="item12" value=615>Fritto Misto<br>
+                    <input type="checkbox" id="item13" value=612>Caprese<br>
+                    <input type="checkbox" id="item14" value=700>Bistecca Fiorentina<br>
+                    <input type="checkbox" id="item15" value=750>Arancini<br>
+                    <input type="checkbox" id="item16" value=800>Minestrone<br>
+                    <input type="checkbox" id="item17" value=850>Carpaccio<br>
+                    <input type="checkbox" id="item18" value=730>Cacio e Pepe<br>
+                    <input type="checkbox" id="item19" value=800>Gnocchi<br>
+                    <input type="checkbox" id="item20" value=730>Spaghetti<br>
+                </div>
+            </div>
+
+    <!--Customer Information Form Section-->
+            <div class="Form">
+                <h3>Customer Details:</h3>
+                <label for="customer">Customer Name:</label><br>
+                <input type="text" id="customer" placeholder="Customer Name">
+                
+                <br><br>
+                
+                <label for="address">Address:</label><br>
+                <input type="text" id="address" placeholder="Address">
+                
+                <br><br>
+                
+                <label for="contact_number">Contact Number:</label><br>
+                <input type="text" id="contact_number" placeholder="Contact Number">
+            </div>
+        </div>
+
+    <!--Order Button Section-->
+        <button type="submit" py-click="create_order" onclick="order()">Create Order</button><br><br>
+
+    <!--Order Summary Section-->
+        <div class="summary">
+            <h2>Order Summary:</h2>
+            <div id="order_output1"></div>
+            <div id="order_output2"></div>
+            <div id="order_output3"></div>
+            <div id="show"></div>
+        </div>
+    </div>
+
+    <script type="py" src="order.py"></script>
+</body>
+</html>
